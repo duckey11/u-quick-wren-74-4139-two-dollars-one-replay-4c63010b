@@ -31,7 +31,9 @@ import { runBot, LAMPORTS_PER_SOL } from './vendor/makefun-bot.ts';
 import type { BotState, Batch, OrderInput } from './vendor/makefun-bot.ts';
 
 const SOL = LAMPORTS_PER_SOL;
-const SLIPPAGE_BPS = 500;
+const BUY_SLIPPAGE_BPS = 500;
+const SELL_SLIPPAGE_BPS = 2000; // sells must fill even in a dump: a max_slippage reject
+// retries a batch later at a worse price, and losers keep bleeding.
 
 // Buy parameters.
 const BUY_SIZE = (SOL * 35n) / 100n; // 0.35 SOL
@@ -46,7 +48,7 @@ const RESERVE_THRESHOLD = SOL * 30n;
 // Exit gates, all vs entry price.
 const TP_NUM = 130n;
 const TP_DEN = 100n;
-const SL_NUM = 85n;
+const SL_NUM = 90n; // round 2: -15% -> -10%, cut losers before the gap-down
 const SL_DEN = 100n;
 const MAX_HOLD_SLOTS = 6000;
 
@@ -216,7 +218,7 @@ function onBatch(state: BotState, batch: Batch): OrderInput[] {
         side: 'sell',
         mint,
         token_amount: holding.token_amount,
-        max_slippage_bps: SLIPPAGE_BPS,
+        max_slippage_bps: SELL_SLIPPAGE_BPS,
       });
       sells++;
       sellsSent++;
@@ -277,7 +279,7 @@ function onBatch(state: BotState, batch: Batch): OrderInput[] {
         side: 'buy',
         mint: cand.mint,
         quote_lamports: size,
-        max_slippage_bps: SLIPPAGE_BPS,
+        max_slippage_bps: BUY_SLIPPAGE_BPS,
       });
       buys++;
       buysSent++;
