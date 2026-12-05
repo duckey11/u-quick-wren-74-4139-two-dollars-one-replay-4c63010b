@@ -1,6 +1,6 @@
-// Migration hunter tune 2: TH25 (wider entry) + R3 exits (TP +100% / SL -20% /
-// stale 12000), sell slippage 2000bps. TH30 gave 77 dev coins (~19 in the
-// 6h final window, just under the 20-coin guardrail); TH25 aims to clear it.
+// Final config: entry TH25, exits TP +100% / SL -20% / stale 12000 slots,
+// sell slippage 2000bps. TH25 dipilih untuk menjaga cakupan coin di atas
+// guardrail 20 coin pada window final 6 jam (TH30 hanya ~19 coin di sana).
 // Strategy (written from the prose spec, no baseline copied):
 //  - A pump.fun bonding curve "graduates" (CompleteEvent, migration to
 //    Raydium) when real SOL reserves hit 85 SOL. The run-up to that
