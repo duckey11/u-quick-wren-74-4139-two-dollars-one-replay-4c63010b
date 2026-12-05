@@ -1,8 +1,6 @@
-// Migration hunter tune: TH30 (R1 entry) + R3 exits (TP +100% / SL -20% /
-// stale 12000), sell slippage 2000bps. R3 (TH40) only traded 48 coins in
-// the 24h dev window (~12 expected in the 6h final window, below the
-// 20-coin guardrail); R1 (TH30, TP +30% / SL -15% / stale 6000) traded
-// 77 coins. This config keeps R1's coin count and R3's patient exits.
+// Migration hunter tune 2: TH25 (wider entry) + R3 exits (TP +100% / SL -20% /
+// stale 12000), sell slippage 2000bps. TH30 gave 77 dev coins (~19 in the
+// 6h final window, just under the 20-coin guardrail); TH25 aims to clear it.
 // Strategy (written from the prose spec, no baseline copied):
 //  - A pump.fun bonding curve "graduates" (CompleteEvent, migration to
 //    Raydium) when real SOL reserves hit 85 SOL. The run-up to that
@@ -47,7 +45,7 @@ const MAX_BUYS_PER_BATCH = 4;
 const MAX_POSITIONS = 5;
 
 // Migration-hunter gate: real SOL reserves >= 30 of the 85 SOL graduation threshold.
-const RESERVE_THRESHOLD = SOL * 30n; // tune: R1's 30 SOL entry, R3's exits
+const RESERVE_THRESHOLD = SOL * 25n; // tune 2: 25 SOL entry, R3's exits
 
 // Exit gates, all vs entry price.
 const TP_NUM = 200n; // round 3: +30% -> +100%, hold for the graduation run-up
