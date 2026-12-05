@@ -43,14 +43,14 @@ const MAX_BUYS_PER_BATCH = 4;
 const MAX_POSITIONS = 5;
 
 // Migration-hunter gate: real SOL reserves >= 30 of the 85 SOL graduation threshold.
-const RESERVE_THRESHOLD = SOL * 30n;
+const RESERVE_THRESHOLD = SOL * 40n; // round 3: 30 -> 40 SOL, closer to graduation
 
 // Exit gates, all vs entry price.
-const TP_NUM = 130n;
+const TP_NUM = 200n; // round 3: +30% -> +100%, hold for the graduation run-up
 const TP_DEN = 100n;
-const SL_NUM = 90n; // round 2: -15% -> -10%, cut losers before the gap-down
+const SL_NUM = 80n; // round 3: -20%, survive noise on the way to +100%
 const SL_DEN = 100n;
-const MAX_HOLD_SLOTS = 6000;
+const MAX_HOLD_SLOTS = 12000; // round 3: longer hold for the big move
 
 /** A price as a (quote, token) reserve pair: price = quote / token. */
 interface Price {
